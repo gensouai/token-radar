@@ -9,14 +9,17 @@
 <body>
 <header class="masthead">
   <div class="mast-inner">
-    <p class="kicker">Token Launch Radar &middot; model <span id="mver">signal-2</span></p>
+    <p class="kicker">Token Launch Radar &middot; model <span id="mver">signal-3</span></p>
     <h1>Protocols that run without a token, ranked by what a launch could be worth</h1>
     <p class="lede">One sealed DefiLlama snapshot (<span id="asof">2026-11-14</span>) holds 758 protocols.
     The 342 that record no token are launch candidates: this radar prices each one from the snapshot's
     own numbers — TVL, 7-day momentum, chain breadth, age and sector — and writes the farm plan for
-    earning a place in its launch. The 416 that already record a token are kept apart, at the market's
-    own values, under <em>Already trading</em>. The snapshot's 40-protocol watchlist is the floor of
-    the coverage, never the ceiling: every candidate is ranked.</p>
+    earning a place in its launch. The sector prices are not hand-set: signal-3 calibrates every
+    sector multiple from the 128 protocols in the same snapshot that already trade, and the
+    <em>How the model works</em> tab shows that calibration in full. The 416 protocols that already
+    record a token are kept apart, at the market's own values, under <em>Already trading</em>.
+    The snapshot's 40-protocol watchlist is the floor of the coverage, never the ceiling:
+    every candidate is ranked.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -43,18 +46,24 @@
     <p class="count" id="count"></p>
     <div class="tablewrap"><table id="board">
       <thead><tr>
-        <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th><th>Chains</th>
+        <th>Cand. #</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th><th>Chains</th>
         <th>Age</th><th>Implied value</th><th>Signal</th><th></th>
       </tr></thead>
       <tbody></tbody>
     </table></div>
+    <p class="note">Two ranks, never mixed: <b>Cand. #</b> is a protocol's place among the 342 launch
+    candidates listed here. Its <b>board rank</b> — shown in every detail view — is its place among all
+    758 protocols in board.json, where the already-trading protocols sit at their recorded market caps.
+    A candidate can be Cand. #1 and board rank #6 at once; both numbers are printed wherever either appears.</p>
     <article id="detail" class="detail" hidden></article>
   </section>
   <section id="view-live" hidden>
     <p class="note">These protocols already record a token in the snapshot, so there is no launch to
     price: the table shows the market's own figures — TVL and, where the snapshot records one, market
     cap. They are ranked in board.json at those values and kept out of the radar on purpose: a radar
-    that prices what already trades would be a price list, not a radar.</p>
+    that prices what already trades would be a price list, not a radar. Their market caps are also the
+    radar's evidence: the model tab shows how the 128 of them with a recorded cap calibrate every
+    sector multiple the radar uses.</p>
     <div class="controls">
       <input id="lq" type="search" placeholder="Search the trading set" aria-label="Search live">
       <select id="lcat" aria-label="Live category"></select>
@@ -70,8 +79,12 @@
 <footer>
   <p>Data: one frozen DefiLlama snapshot, fetched 2026-11-14; the page reads no network and recomputes
   nothing from outside it. Implied values are a model's claim, stated with its factors on every row —
-  not a price prediction and not financial advice. Farm plans are written from each protocol's own
-  record: its category, its chains, capital scaled to its TVL and a hold window scaled to its age.</p>
+  not a price prediction and not financial advice. The model's sector multiples and its size
+  adjustment are calibrated on the snapshot's own traded protocols, and the model tab prints the
+  whole calibration — the realized distribution behind every multiple, the fitted size slope, and a
+  scale check of the candidate total against the traded set's realized total. Farm plans are written
+  from each protocol's own record: its category, its chains by name, its standing inside its
+  category, its 7-day TVL move, capital scaled to its TVL and a hold window scaled to its age.</p>
 </footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
