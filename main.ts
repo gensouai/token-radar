@@ -1,12 +1,13 @@
 // Token Launch Radar — entrypoint (Node 22, standard library only).
 //
 // Reads the sealed snapshot (/input/snapshot.json, or --input <file|dir>), scores the
-// whole protocol universe with the model in lib/model.ts, and writes the outputs the
-// competition grades: /output/board.json (the ranked board), /output/data.js (the
-// dashboard's dataset), a copy of dashboard/ and screenshots/, and finally
-// /output/dossier.json, written with the vendored make.fun library — the scorer
-// rebuilds the dossier from the same /output and compares bytes, so it is written
-// last and never edited by hand.
+// whole protocol universe with the calibrated model in lib/model.ts (signal-3: every
+// sector multiple is derived from the snapshot's own traded set, never hand-set), and
+// writes the outputs the competition grades: /output/board.json (the ranked board),
+// /output/data.js (the dashboard's dataset), a copy of dashboard/ and screenshots/,
+// and finally /output/dossier.json, written with the vendored make.fun library — the
+// scorer rebuilds the dossier from the same /output and compares bytes, so it is
+// written last and never edited by hand.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
@@ -74,7 +75,7 @@ function copyFiles(from: string, to: string): string[] {
 const dashFiles = copyFiles(join(here, 'dashboard'), join(out, 'dashboard'));
 const shots = copyFiles(join(here, 'screenshots'), join(out, 'screenshots'));
 if (shots.length < 3 || shots.length > 4) {
-  process.stderr.write(`token radar: screenshots/ holds ${shots.length} images: hand in 3 or 4 — the board, a detail view, a filtered view\n`);
+  process.stderr.write(`token radar: screenshots/ holds ${shots.length} images: hand in 3 or 4 — the board, a detail view, the model and calibration view\n`);
   process.exit(1);
 }
 for (const name of shots) {
@@ -89,5 +90,6 @@ writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEX
 
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols in the universe, ${radar.candidate_size} launch candidates ranked by the model, ${radar.live_size} token-bearing set apart\n` +
+    `token radar: calibrated on ${radar.calibration.traded_count} traded protocols (realized median mcap/TVL ${radar.calibration.overall_median.toFixed(3)}, scale slope ${radar.calibration.scale_slope.toFixed(3)}); candidate implied total $${(radar.calibration.candidate_implied_total / 1e9).toFixed(2)}B against $${(radar.calibration.realized_mcap_total / 1e9).toFixed(2)}B realized\n` +
     `token radar: wrote board.json (${board.length} rows), data.js, dashboard (${dashFiles.length} files), screenshots (${shots.length} images) and dossier.json in ${out}\n`,
 );
